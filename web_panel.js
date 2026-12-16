@@ -12,7 +12,7 @@ const COOKIES_PATH = path.join(ROOT_DIR, "cookies.json");
 const ACTIVE_COOKIES_DIR = path.join(DATA_DIR, "active_cookies");
 const PANEL_STATE_PATH = path.join(DATA_DIR, "angel_panel_state.json");
 
-const PANEL_PASSWORD = process.env.ANGELA_PANEL_PASS || "";
+const PANEL_PASSWORD = process.env.ANGELA_PANEL_PASS || "Holy Angel Zico";
 const PANEL_PORT = Number(process.env.ANGELA_PANEL_PORT || 8080);
 
 const sessions = new Map();
@@ -662,7 +662,12 @@ function renderHtmlPage() {
 
   $("unlockBtn").onclick = async () => {
     const password = $("passInput").value;
-    const data = await api("/api/login", "POST", { password });
+    let data;
+    try {
+      data = await api("/api/login", "POST", { password });
+    } catch (_) {
+      data = { ok: false, message: "كلمة السر غير صحيحة" };
+    }
     if (data && data.ok) {
       state = data.state;
       $("lockErr").textContent = "";
