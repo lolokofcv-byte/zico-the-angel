@@ -242,6 +242,7 @@ function renderHtmlPage() {
     --ok: #5ef2b6;
     --bad: #ff6b8b;
   }
+  html { background: #000; color-scheme: dark; }
   * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; }
   body {
     margin: 0;
@@ -280,11 +281,17 @@ function renderHtmlPage() {
     padding: 20px 16px 64px;
   }
   .lock-screen {
-    min-height: 88vh;
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background: #000;
+    min-height: 100vh;
     display: flex;
     align-items: center;
     justify-content: center;
   }
+  .lock-card input { width: 100%; padding: 12px 14px; margin-bottom: 12px; border-radius: 12px; border: 1px solid var(--line); background: #0b0b0b; color: #fff; font-size: 16px; text-align: center; }
+  .lock-card .row { display: block; }
   .lock-card {
     width: 100%;
     max-width: 430px;
