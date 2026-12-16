@@ -227,7 +227,7 @@ function renderHtmlPage() {
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>ANGELA • HOLY WINGS Multi-Account Control</title>
+<title>ZICO THE ANGEL • Control Panel</title>
 <style>
   :root {
     --bg-0: #04060c;
@@ -460,6 +460,91 @@ function renderHtmlPage() {
     box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
   }
   .hidden { display: none !important; }
+
+/* ===== ZICO THE ANGEL LOGIN DESIGN ===== */
+body:has(#lockScreen:not(.hidden)) {
+  background: #000 !important;
+  color: #fff;
+}
+
+body:has(#lockScreen:not(.hidden)) .wings-bg {
+  display: none !important;
+}
+
+body:has(#lockScreen:not(.hidden)) .wrap {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+body:has(#lockScreen:not(.hidden)) .lock-screen {
+  width: 100%;
+  min-height: 90vh;
+  align-items: center;
+  justify-content: center;
+}
+
+body:has(#lockScreen:not(.hidden)) .lock-card {
+  width: 100%;
+  max-width: 390px;
+  padding: 36px 25px;
+  background: #101010;
+  border: 1px solid #333;
+  border-radius: 18px;
+  box-shadow: 0 15px 55px rgba(0,0,0,.8);
+  backdrop-filter: none;
+}
+
+body:has(#lockScreen:not(.hidden)) .title-badge {
+  color: #ddd;
+  border-color: #444;
+}
+
+body:has(#lockScreen:not(.hidden)) .lock-card h1 {
+  color: #fff;
+  font-size: 27px;
+  letter-spacing: 1px;
+}
+
+body:has(#lockScreen:not(.hidden)) .lock-card .sub {
+  color: #aaa;
+}
+
+body:has(#lockScreen:not(.hidden)) #passInput {
+  width: 100%;
+  min-height: 49px;
+  background: #050505;
+  color: #fff;
+  border: 1px solid #444;
+  border-radius: 10px;
+  padding: 13px;
+  text-align: center;
+  outline: none;
+}
+
+body:has(#lockScreen:not(.hidden)) #passInput:focus {
+  border-color: #aaa;
+}
+
+body:has(#lockScreen:not(.hidden)) #unlockBtn {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 15px;
+  background: #fff;
+  color: #000;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+body:has(#lockScreen:not(.hidden)) #unlockBtn:hover {
+  background: #ddd;
+}
+
 </style>
 </head>
 <body>
@@ -480,13 +565,13 @@ function renderHtmlPage() {
   <div class="wrap">
     <div id="lockScreen" class="lock-screen">
       <div class="lock-card">
-        <div class="title-badge">✦ HOLY ANGEL GATE ✦</div>
-        <h1>𓆩 ANGELA WINGS 𓆪</h1>
-        <p class="sub">أدخل كلمة السر للدخول إلى لوحة تحكم البوت</p>
+        <div class="title-badge">✦ HOLY ANGEL ✦</div>
+        <h1>ZICO THE ANGEL</h1>
+        <p class="sub">أدخل كلمة السر للدخول إلى لوحة التحكم</p>
         <div class="row">
-          <input id="passInput" type="password" placeholder="كلمة السر..." autocomplete="current-password" />
+          <input id="passInput" type="password" placeholder="أدخل كلمة السر" autocomplete="current-password" />
         </div>
-        <button id="unlockBtn" class="wing-btn" style="width:100%;">🕊️ دخول الأجنحة</button>
+        <button id="unlockBtn" class="wing-btn" style="width:100%;">دخول</button>
         <div id="lockErr" style="color:var(--bad); font-size:13px; margin-top:10px;"></div>
       </div>
     </div>
