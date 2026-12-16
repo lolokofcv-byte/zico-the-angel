@@ -12,7 +12,7 @@ const COOKIES_PATH = path.join(ROOT_DIR, "cookies.json");
 const ACTIVE_COOKIES_DIR = path.join(DATA_DIR, "active_cookies");
 const PANEL_STATE_PATH = path.join(DATA_DIR, "angel_panel_state.json");
 
-const PANEL_PASSWORD = process.env.ANGELA_PANEL_PASS || "";
+const PANEL_PASSWORD = process.env.ANGELA_PANEL_PASS || "Holy Angel Zico";
 const PANEL_PORT = Number(process.env.ANGELA_PANEL_PORT || 8080);
 
 const sessions = new Map();
@@ -242,6 +242,7 @@ function renderHtmlPage() {
     --ok: #5ef2b6;
     --bad: #ff6b8b;
   }
+  html { background: #000; color-scheme: dark; }
   * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; }
   body {
     margin: 0;
@@ -280,11 +281,17 @@ function renderHtmlPage() {
     padding: 20px 16px 64px;
   }
   .lock-screen {
-    min-height: 88vh;
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background: #000;
+    min-height: 100vh;
     display: flex;
     align-items: center;
     justify-content: center;
   }
+  .lock-card input { width: 100%; padding: 12px 14px; margin-bottom: 12px; border-radius: 12px; border: 1px solid var(--line); background: #0b0b0b; color: #fff; font-size: 16px; text-align: center; }
+  .lock-card .row { display: block; }
   .lock-card {
     width: 100%;
     max-width: 430px;
@@ -747,7 +754,12 @@ body:has(#lockScreen:not(.hidden)) #unlockBtn:hover {
 
   $("unlockBtn").onclick = async () => {
     const password = $("passInput").value;
-    const data = await api("/api/login", "POST", { password });
+    let data;
+    try {
+      data = await api("/api/login", "POST", { password });
+    } catch (_) {
+      data = { ok: false, message: "كلمة السر غير صحيحة" };
+    }
     if (data && data.ok) {
       state = data.state;
       $("lockErr").textContent = "";
