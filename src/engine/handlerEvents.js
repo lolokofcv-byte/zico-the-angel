@@ -1,6 +1,8 @@
 "use strict";
 
 const { loadDatabase } = require("./database");
+const games = require("./games");
+const zettsu = require("./zettsu");
 
 function getPrivilegedIds(config) {
   const ids = new Set();
@@ -63,6 +65,27 @@ async function handleEvent({ api, event, commands, config }) {
   const rawBody = event.body.trim();
   if (!rawBody) return;
 
+  const senderId = String(event.senderID || event.author || "").trim();
+  const privilegedIds = getPrivilegedIds(config);
+
+  // الألعاب محصورة بالمطورين والأدمن، ولا نرد على بقية الأعضاء.
+  if (!senderId || !privilegedIds.has(senderId)) return;
+
+  // أوامر زيتسو للمطورين والأدمن فقط، بإرسال لمرة واحدة.
+  try {
+    if (await zettsu.handle({ api, event })) return;
+  } catch (error) {
+    console.error("[ZETTSU ERROR]", error.message);
+    return;
+  }
+
+
+  try {
+    if (games.handleMessage({ event, api, senderId })) return;
+  } catch (gameError) {
+    console.error("[GAMES ERROR]", gameError.message);
+  }
+
   const normalizedPlain = rawBody.toLowerCase();
   const isPlainMenuWord = ["أوامر", "اوامر", "الأوامر", "الاوامر", "help", "commands"].includes(normalizedPlain);
 
@@ -82,9 +105,6 @@ async function handleEvent({ api, event, commands, config }) {
     return;
   }
 
-  const senderId = String(event.senderID || event.author || "").trim();
-  const privilegedIds = getPrivilegedIds(config);
-
   const messageHelper = {
     reply(text) {
       const output = String(text);
@@ -97,7 +117,6 @@ async function handleEvent({ api, event, commands, config }) {
   };
 
   if (!senderId || !privilegedIds.has(senderId)) {
-    await messageHelper.reply("⛔ هذا البوت وأوامره مخصصة للمطور والأدمن فقط.").catch(() => {});
     return;
   }
 
