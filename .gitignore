@@ -1,0 +1,52 @@
+
+node_modules/
+.env
+.env.*
+appstate.json
+appstate*.json
+cookies/
+cookies_pool/
+*.cookie
+panel_password.txt
+*token*
+*.log
+*.backup
+*.bak
+
+# Private login and runtime data
+cookies.json
+cookies/
+cookies_pool/
+data/
+appstate*.json
+*.cookie
+.env
+.env.*
+panel_password.txt
+
+# Backups and audit files
+backups/
+backup-*/
+backup-*/
+audit-package/
+*.tgz
+*.backup
+*.bak
+
+# Dependencies
+node_modules/
+
+# Private bot configuration
+/config.json
+/config/messenger.json
+
+# Local editing backups
+*.before-public
+*.backup
+*.bak
+package.json.before-github
+
+# Engine backup files
+*.backup*
+*.before-public
+*.before-github

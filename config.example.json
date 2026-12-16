@@ -1,0 +1,11 @@
+{
+  "botName": "ANGELA",
+  "prefix": "/",
+  "language": "ar",
+  "version": "1.0.0",
+  "admins": [],
+  "developers": [],
+  "botEnabled": true,
+  "activeAccountSlot": 1,
+  "activeSlots": []
+}

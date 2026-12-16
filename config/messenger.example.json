@@ -1,0 +1,8 @@
+{
+  "platform": "Meta Messenger Platform",
+  "enabled": false,
+  "pageAccessToken": "",
+  "verifyToken": "",
+  "pageId": "",
+  "webhookPath": "/webhook"
+}
